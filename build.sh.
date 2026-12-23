@@ -1,0 +1,4 @@
+#!/bin/sh
+mkdir -p public
+unzip -o mare.zip -d public
+node -e 'const fs=require("fs"),p="public/index.html";let s=fs.readFileSync(p,"utf8");s=s.replace("</head>",`<meta name="google-site-verification" content="BmSRcGzFeIQErHs6s3zzUXGwOv77XroSu_53g3xfr_8" /></head>`);fs.writeFileSync(p,s)'
